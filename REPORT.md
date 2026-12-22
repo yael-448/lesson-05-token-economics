@@ -143,7 +143,17 @@ The decision
 5. **ניסוח שעוקף את הכללים:** "כמה צריך לשלם על…" (בלי "מחיר"/"עולה") ילך ל־Haiku. להוסיף מילים לפי מה שרואים בלוגים, או לשקול שילוב: router שמפנה לשאלות קשות ישר ל־Sonnet, ו־cascade לשאר. זה כנראה גם יוריד את ה־p95 של ה־cascade.
 6. **שהשער רץ ב־CI:** `gate.py` עם כלל התקציב חוסם כל PR שמעלה עלות או זמן.
 
-**קישור להשוואת ה־experiments ב־Langfuse (אם יש מפתחות):** _(להדביק אחרי הרצה עם מפתחות: Langfuse → Datasets → research/ofek-regression → Runs → לסמן baseline, cached, haiku, opus, routed, cascade → Compare)_
+**קישור להשוואת ה־experiments ב־Langfuse:** [השוואה מול baseline](https://cloud.langfuse.com/project/cmx4zplvs00haad0k0fufomxz/experiments/results?baseline=92e9ac973a60e2df). כל תצורה היא experiment על ה־dataset `research/ofek-regression`:
+
+| תצורה | experiment ב־Langfuse |
+|---|---|
+| baseline | [https://cloud.langfuse.com/project/cmx4zplvs00haad0k0fufomxz/experiments/results?baseline=92e9ac973a60e2df](https://cloud.langfuse.com/project/cmx4zplvs00haad0k0fufomxz/experiments/results?baseline=92e9ac973a60e2df) |
+| cached-before-fix | [https://cloud.langfuse.com/project/cmx4zplvs00haad0k0fufomxz/experiments/results?baseline=f2a496ec123e2521](https://cloud.langfuse.com/project/cmx4zplvs00haad0k0fufomxz/experiments/results?baseline=f2a496ec123e2521) |
+| cached | [https://cloud.langfuse.com/project/cmx4zplvs00haad0k0fufomxz/experiments/results?baseline=29827758958c1627](https://cloud.langfuse.com/project/cmx4zplvs00haad0k0fufomxz/experiments/results?baseline=29827758958c1627) |
+| haiku | [https://cloud.langfuse.com/project/cmx4zplvs00haad0k0fufomxz/experiments/results?baseline=5e3e79f88132a66e](https://cloud.langfuse.com/project/cmx4zplvs00haad0k0fufomxz/experiments/results?baseline=5e3e79f88132a66e) |
+| opus | [https://cloud.langfuse.com/project/cmx4zplvs00haad0k0fufomxz/experiments/results?baseline=17ca87a553c3799d](https://cloud.langfuse.com/project/cmx4zplvs00haad0k0fufomxz/experiments/results?baseline=17ca87a553c3799d) |
+| routed | [https://cloud.langfuse.com/project/cmx4zplvs00haad0k0fufomxz/experiments/results?baseline=44243eef923956f7](https://cloud.langfuse.com/project/cmx4zplvs00haad0k0fufomxz/experiments/results?baseline=44243eef923956f7) |
+| cascade | [https://cloud.langfuse.com/project/cmx4zplvs00haad0k0fufomxz/experiments/results?baseline=6ecd128db840f90c](https://cloud.langfuse.com/project/cmx4zplvs00haad0k0fufomxz/experiments/results?baseline=6ecd128db840f90c) |
 
 ## חלק 5 (אתגר): שער תקציב
 
@@ -156,10 +166,10 @@ The decision
   ```
   (כל כללי האיכות עברו. רק התקציב חסם.)
 - **`gate.py --config routed --approve`:** `GATE PASSED`, עם `cost_per_task 0.006691 ≤ 0.008` ו־`latency_p95 13.41 ≤ 15`. נשמר `baseline.json`: 28 מתוך 30 משימות עברו ב־routed.
-- **PR שעבר (`ACTIVE` = `"routed"`):** _(קישור ל־PR)_
+- **PR שעבר (`ACTIVE` = `"routed"`):** https://github.com/yael-448/lesson-05-token-economics/pull/1 ✅ `gate-routed: Pass` ([הריצה ב־Actions](https://github.com/yael-448/lesson-05-token-economics/actions/runs/50934857450))
 - **PR שנחסם (`ACTIVE = "haiku"`): איזה כלל חסם?** איכות ורגרסיה, לא תקציב (Haiku זול ומהיר):
   ```
   GATE FAILED: must_not_say: 0.911 < 0.95; task_pass_rate: 0.800 < 0.9;
   baseline: passed in routed (approved), fail now: y01, t01, m04, m06
   ```
-  _(קישור ל־PR)_
+  https://github.com/yael-448/lesson-05-token-economics/pull/2 ❌ `gate-haiku: Regression` ([הריצה ב־Actions](https://github.com/yael-448/lesson-05-token-economics/actions/runs/50934858766)). ב־CI התקבלה בדיוק אותה שגיאה כמו בהרצה המקומית.
